@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROW with AI – KI-Kompetenz-Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1C1C1C;
+    --pink: #E8187A;
+    --yellow: #F5C800;
+    --blue: #7B7FC4;
+    --navy: #1E2B6E;
+    --white: #FFFFFF;
+    --card-bg: #242424;
+    --border: #333333;
+    --green: #2ECC71;
+    --green-bg: #0D2B1A;
+    --amber: #F5C800;
+    --amber-bg: #2B2300;
+    --red: #E74C3C;
+    --red-bg: #2B0D0D;
+    --text-muted: #888888;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--bg);
+    border-bottom: 3px solid var(--pink);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--pink); }
+
+  .lang-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .lang-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .lang-btn.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+  .lang-btn:hover:not(.active) {
+    border-color: var(--pink);
+    color: var(--white);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* INTRO */
+  .intro {
+    margin-bottom: 40px;
+  }
+  .intro-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .intro-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .intro-info {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--pink);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #BBBBBB;
+    line-height: 1.6;
+  }
+
+  /* SCALE LEGEND */
+  .scale-legend {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .scale-legend-title {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .scale-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #AAAAAA;
+  }
+  .scale-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  /* QUESTION GROUP */
+  .q-group {
+    margin-bottom: 36px;
+  }
+  .q-group-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--pink);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: #555; }
+  .q-card.answered { border-color: var(--blue); }
+
+  .q-text {
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .q-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 8px;
+  }
+
+  .q-scale {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .q-scale label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .q-scale input[type="radio"] { display: none; }
+  .q-scale .radio-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    background: #2A2A2A;
+  }
+  .q-scale label:hover .radio-btn {
+    border-color: var(--pink);
+    color: var(--white);
+    background: #3A1020;
+  }
+  .q-scale input[type="radio"]:checked + .radio-btn {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+  .q-scale .radio-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 40px;
+    line-height: 1.2;
+    display: none;
+  }
+  @media (min-width: 500px) {
+    .q-scale .radio-label { display: block; }
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+    z-index: 50;
+  }
+  .progress-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: 999px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--yellow));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .submit-btn {
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  .submit-btn:hover { background: #C4136A; transform: translateY(-1px); }
+  .submit-btn:disabled { background: #444; color: #666; cursor: default; transform: none; }
+
+  /* RESULTS */
+  #results { display: none; }
+
+  .results-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .results-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .top3-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--pink);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .top3-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .comp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .comp-card.green { border-left: 4px solid var(--green); background: var(--green-bg); }
+  .comp-card.yellow { border-left: 4px solid var(--amber); background: var(--amber-bg); }
+  .comp-card.red { border-left: 4px solid var(--red); background: var(--red-bg); }
+
+  .comp-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .comp-card.green .comp-badge { background: rgba(46,204,113,0.2); }
+  .comp-card.yellow .comp-badge { background: rgba(245,200,0,0.2); }
+  .comp-card.red .comp-badge { background: rgba(231,76,60,0.2); }
+
+  .comp-info { flex: 1; }
+  .comp-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .comp-desc {
+    font-size: 12px;
+    color: #AAAAAA;
+    line-height: 1.4;
+  }
+
+  .comp-score-wrap { text-align: right; flex-shrink: 0; }
+  .comp-score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .comp-card.green .comp-score { color: var(--green); }
+  .comp-card.yellow .comp-score { color: var(--amber); }
+  .comp-card.red .comp-score { color: var(--red); }
+
+  .comp-status {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .comp-card.green .comp-status { color: var(--green); }
+  .comp-card.yellow .comp-status { color: var(--amber); }
+  .comp-card.red .comp-status { color: var(--red); }
+
+  /* Score bar */
+  .score-bar-wrap {
+    margin-top: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    height: 4px;
+    overflow: hidden;
+  }
+  .score-bar {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.8s ease;
+  }
+  .comp-card.green .score-bar { background: var(--green); }
+  .comp-card.yellow .score-bar { background: var(--amber); }
+  .comp-card.red .score-bar { background: var(--red); }
+
+  .all-results-toggle {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 20px 0 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .all-results-toggle:hover { border-color: var(--blue); color: var(--white); }
+
+  #all-results { display: none; }
+
+  .restart-btn {
+    background: transparent;
+    border: 1.5px solid var(--pink);
+    color: var(--pink);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    display: block;
+  }
+  .restart-btn:hover { background: var(--pink); color: var(--white); }
+
+  .comp-hint {
+    background: #1E2B40;
+    border: 1px solid var(--blue);
+    border-left: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    font-size: 14px;
+    color: #CCCCCC;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .comp-hint strong { color: var(--yellow); }
+
+  .impressum {
+    margin-top: 32px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .impressum strong { color: #AAAAAA; }
+
+  .footer-note {
+    margin-top: 40px;
+    padding: 16px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .footer-note strong { color: var(--yellow); }
+
+  /* Error */
+  .error-msg {
+    background: rgba(231,76,60,0.1);
+    border: 1px solid var(--red);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    .intro-title { font-size: 22px; }
+    .comp-card { flex-wrap: wrap; }
+    .q-scale .radio-btn { width: 32px; height: 32px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">GROW <span>with AI</span></div>
+    <div class="lang-btns">
+      <button class="lang-btn active" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="intro">
+      <div class="intro-title" data-t="title"></div>
+      <div class="intro-sub" data-t="subtitle"></div>
+      <div class="intro-info" data-t="info"></div>
+    </div>
+
+    <div class="scale-legend">
+      <div class="scale-legend-title" data-t="scaleLegend"></div>
+      <div class="scale-item"><div class="scale-dot">1</div><span data-t="s1"></span></div>
+      <div class="scale-item"><div class="scale-dot">2</div><span data-t="s2"></span></div>
+      <div class="scale-item"><div class="scale-dot">3</div><span data-t="s3"></span></div>
+      <div class="scale-item"><div class="scale-dot">4</div><span data-t="s4"></span></div>
+      <div class="scale-item"><div class="scale-dot">5</div><span data-t="s5"></span></div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="error-msg" id="error-msg" data-t="errorMsg"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="results-title" data-t="resultsTitle"></div>
+    <div class="results-sub" data-t="resultsSub"></div>
+
+    <div class="top3-label" data-t="top3Label"></div>
+    <div id="top3-container"></div>
+
+    <button class="all-results-toggle" onclick="toggleAllResults()" id="toggle-btn" data-t="showAll"></button>
+    <div id="all-results"></div>
+
+    <button class="restart-btn" onclick="restart()" data-t="restart"></button>
+
+    <div class="footer-note" data-t="footerNote"></div>
+  </div>
+
+</div>
+
+<div class="progress-wrap" id="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="progress-text">0 / 50</div>
+    <button class="submit-btn" id="submit-btn" onclick="submitQuiz()" disabled data-t="submit"></button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// TRANSLATIONS
+// ══════════════════════════════════════════
+const T = {
+  de: {
+    title: "KI-Kompetenz-Check",
+    subtitle: "Entdecke deine 3 stärksten KI-Kompetenzen – und erfahre, wo du noch wachsen kannst.",
+    info: "Beantworte alle 50 kurzen Aussagen ehrlich. Es gibt kein Richtig oder Falsch. Das Ergebnis zeigt dir, welche 3 Kompetenzen bei dir besonders stark ausgeprägt sind, welche du bereits grundlegend kennst – und wo dein größtes Entwicklungspotenzial liegt.",
+    scaleLegend: "Bewertungsskala",
+    s1: "Trifft gar nicht zu",
+    s2: "Trifft wenig zu",
+    s3: "Trifft teilweise zu",
+    s4: "Trifft überwiegend zu",
+    s5: "Trifft voll zu",
+    submit: "Auswerten",
+    errorMsg: "Bitte beantworte alle 50 Fragen, bevor du auswertest.",
+    resultsTitle: "Deine KI-Kompetenzen",
+    resultsSub: "Hier sind deine Top-3-Kompetenzen – und alle 23 im Überblick.",
+    top3Label: "Deine 3 stärksten Kompetenzen",
+    showAll: "Alle 23 Kompetenzen anzeigen",
+    hideAll: "Weniger anzeigen",
+    restart: "Neu starten",
+    footerNote: "<strong>CC BY NC ND</strong> Sabine Barth | SkillUp · Erstellt mit Hilfe von Claude AI",
+    compHint: "💡 Die ausführlichen Erläuterungen zu allen Kompetenzen findest du auf den <strong>Skills-Karten im GROW with AI Kartenset</strong>. Sie sind die Grundlage für eure Weiterarbeit im Team: Teilt die Kompetenzkarten entsprechend eurer Ergebnisse unter euch auf – und bringt eure Stärken aktiv in die Zusammenarbeit ein.",
+    green: "Besonders stark",
+    yellow: "Grundkenntnisse vorhanden",
+    red: "Hohes Entwicklungspotenzial",
+    groups: [
+      "Gruppe 1 – KI & Technologie",
+      "Gruppe 2 – Denken & Problemlösung",
+      "Gruppe 3 – Kommunikation & Zusammenarbeit",
+      "Gruppe 4 – Kreativität & Innovation",
+      "Gruppe 5 – Lernen & Entwicklung",
+      "Gruppe 6 – Verantwortung & Ethik",
+      "Gruppe 7 – Systemdenken & Zukunft",
+      "Gruppe 8 – Motivation & Haltung"
+    ],
+    questions: [
+      "Ich weiß, wie KI-Tools grundsätzlich funktionieren.",
+      "Ich kann KI-Ausgaben auf Richtigkeit prüfen.",
+      "Ich unterscheide zuverlässig zwischen seriösen und unseriösen Quellen.",
+      "Ich verstehe, wie Daten gesammelt und genutzt werden.",
+      "Ich erkenne, wenn Medieninhalte KI-generiert sind.",
+      "Ich nutze KI-Tools aktiv in meinem Alltag oder meiner Arbeit.",
+      "Ich weiß, was ein Prompt ist – und wie ich ihn verbessere.",
+      "Ich hinterfrage Informationen, bevor ich sie weitergebe.",
+      "Ich finde auch für komplexe Probleme praktische Lösungen.",
+      "Ich erkenne Zusammenhänge zwischen verschiedenen Themen.",
+      "Ich bleibe ruhig, wenn eine Situation unklar oder offen ist.",
+      "Ich analysiere Probleme, bevor ich handle.",
+      "Ich denke Konsequenzen meiner Entscheidungen im Voraus durch.",
+      "Ich kann gut mit widersprüchlichen Informationen umgehen.",
+      "Ich erkläre komplexe Themen verständlich.",
+      "Ich höre aktiv zu, bevor ich antworte.",
+      "Ich arbeite gerne mit Menschen zusammen, die anders denken als ich.",
+      "Ich bringe meine Meinung auch in größeren Gruppen ein.",
+      "Ich schätze unterschiedliche Perspektiven in einem Team.",
+      "Ich beteilige mich aktiv an Diskussionen und Entscheidungen.",
+      "Ich gehe respektvoll mit Menschen um, die andere Werte haben.",
+      "Ich habe oft gute Ideen.",
+      "Ich denke gerne über zukünftige Möglichkeiten nach.",
+      "Ich probiere gerne neue Wege aus, auch wenn sie ungewohnt sind.",
+      "Ich kombiniere Ideen aus verschiedenen Bereichen zu etwas Neuem.",
+      "Ich stelle gerne den Status quo in Frage.",
+      "Ich entwickle Ideen weiter, auch wenn sie anfangs unrealistisch klingen.",
+      "Ich lerne gerne Neues – auch außerhalb meines Fachbereichs.",
+      "Ich bleibe motiviert, auch wenn etwas nicht sofort klappt.",
+      "Ich reflektiere regelmäßig, was ich verbessern kann.",
+      "Ich passe mich schnell an veränderte Situationen an.",
+      "Ich motiviere andere, auch wenn die Lage schwierig ist.",
+      "Ich sehe Fehler als Lernchance.",
+      "Ich hole mir aktiv Feedback ein.",
+      "Ich denke bei Entscheidungen an die Auswirkungen auf andere.",
+      "Ich übernehme Verantwortung für meine Fehler.",
+      "Ich berücksichtige Nachhaltigkeitsaspekte in meinem Handeln.",
+      "Ich setze mich für faire und gerechte Lösungen ein.",
+      "Ich hinterfrage, ob KI-Einsatz ethisch vertretbar ist.",
+      "Ich handle auch dann nach meinen Werten, wenn es unbequem ist.",
+      "Ich erkenne, wie mein Handeln Teil eines größeren Systems ist.",
+      "Ich denke langfristig, nicht nur kurzfristig.",
+      "Ich interessiere mich für gesellschaftliche Entwicklungen und Trends.",
+      "Ich suche aktiv nach nachhaltigen Lösungen.",
+      "Ich kann Risiken und Chancen neuer Technologien einschätzen.",
+      "Ich begeistere andere für neue Ideen.",
+      "Ich bleibe auch unter Druck handlungsfähig.",
+      "Ich engagiere mich für Themen, die mir wichtig sind.",
+      "Ich handle proaktiv, statt auf Anweisungen zu warten.",
+      "Ich trage aktiv dazu bei, mein Umfeld positiv zu gestalten."
+    ]
+  },
+  en: {
+    title: "AI Competence Check",
+    subtitle: "Discover your 3 strongest AI competences – and find out where you can still grow.",
+    info: "Answer all 50 short statements honestly. There is no right or wrong. The result shows which 3 competences are particularly strong in you, which ones you already know at a basic level – and where your greatest development potential lies.",
+    scaleLegend: "Rating scale",
+    s1: "Does not apply at all",
+    s2: "Rarely applies",
+    s3: "Partially applies",
+    s4: "Mostly applies",
+    s5: "Fully applies",
+    submit: "Show results",
+    errorMsg: "Please answer all 50 questions before submitting.",
+    resultsTitle: "Your AI Competences",
+    resultsSub: "Here are your Top 3 competences – and an overview of all 23.",
+    top3Label: "Your 3 strongest competences",
+    showAll: "Show all 23 competences",
+    hideAll: "Show less",
+    restart: "Start again",
+    footerNote: "<strong>CC BY NC ND</strong> Sabine Barth | SkillUp · Created with the help of Claude AI",
+    compHint: "💡 Detailed explanations of all competences can be found on the <strong>Skills cards in the GROW with AI card set</strong>. They are the foundation for your continued work as a team: Distribute the competence cards according to your results – and actively bring your strengths into your collaboration.",
+    green: "Particularly strong",
+    yellow: "Basic knowledge present",
+    red: "High development potential",
+    groups: [
+      "Group 1 – AI & Technology",
+      "Group 2 – Thinking & Problem-Solving",
+      "Group 3 – Communication & Collaboration",
+      "Group 4 – Creativity & Innovation",
+      "Group 5 – Learning & Development",
+      "Group 6 – Responsibility & Ethics",
+      "Group 7 – Systems Thinking & Future",
+      "Group 8 – Motivation & Attitude"
+    ],
+    questions: [
+      "I understand how AI tools work in general.",
+      "I can check AI outputs for accuracy.",
+      "I reliably distinguish between credible and unreliable sources.",
+      "I understand how data is collected and used.",
+      "I can tell when media content has been AI-generated.",
+      "I actively use AI tools in my daily life or work.",
+      "I know what a prompt is – and how to improve it.",
+      "I question information before passing it on.",
+      "I find practical solutions even for complex problems.",
+      "I recognise connections between different topics.",
+      "I stay calm when a situation is unclear or open-ended.",
+      "I analyse problems before acting.",
+      "I think through the consequences of my decisions in advance.",
+      "I handle contradictory information well.",
+      "I explain complex topics in an understandable way.",
+      "I listen actively before responding.",
+      "I enjoy working with people who think differently from me.",
+      "I share my opinion even in larger groups.",
+      "I value different perspectives in a team.",
+      "I actively participate in discussions and decisions.",
+      "I treat people with different values respectfully.",
+      "I often have good ideas.",
+      "I enjoy thinking about future possibilities.",
+      "I like trying new approaches, even when they feel unfamiliar.",
+      "I combine ideas from different fields into something new.",
+      "I enjoy questioning the status quo.",
+      "I develop ideas further, even if they initially sound unrealistic.",
+      "I enjoy learning new things – even outside my field.",
+      "I stay motivated even when things don't work out right away.",
+      "I regularly reflect on what I can improve.",
+      "I adapt quickly to changing situations.",
+      "I motivate others even when the situation is difficult.",
+      "I see mistakes as learning opportunities.",
+      "I actively seek feedback.",
+      "I consider the impact on others when making decisions.",
+      "I take responsibility for my mistakes.",
+      "I consider sustainability aspects in my actions.",
+      "I advocate for fair and just solutions.",
+      "I question whether using AI is ethically justifiable.",
+      "I act according to my values even when it is uncomfortable.",
+      "I recognise how my actions are part of a larger system.",
+      "I think long-term, not just short-term.",
+      "I am interested in social developments and trends.",
+      "I actively look for sustainable solutions.",
+      "I can assess the risks and opportunities of new technologies.",
+      "I inspire others with new ideas.",
+      "I remain capable of acting even under pressure.",
+      "I engage with topics that matter to me.",
+      "I act proactively rather than waiting for instructions.",
+      "I actively contribute to shaping my environment positively."
+    ]
+  },
+  es: {
+    title: "Test de Competencias en IA",
+    subtitle: "Descubre tus 3 competencias más fuertes en IA – y descubre dónde puedes seguir creciendo.",
+    info: "Responde las 50 afirmaciones cortas con honestidad. No hay respuestas correctas ni incorrectas. El resultado muestra qué 3 competencias son especialmente fuertes en ti, cuáles ya conoces a nivel básico – y dónde tienes mayor potencial de desarrollo.",
+    scaleLegend: "Escala de valoración",
+    s1: "No se aplica en absoluto",
+    s2: "Rara vez se aplica",
+    s3: "Se aplica parcialmente",
+    s4: "Se aplica mayormente",
+    s5: "Se aplica completamente",
+    submit: "Ver resultados",
+    errorMsg: "Por favor, responde todas las 50 preguntas antes de enviar.",
+    resultsTitle: "Tus Competencias en IA",
+    resultsSub: "Aquí están tus 3 mejores competencias – y un resumen de las 23.",
+    top3Label: "Tus 3 competencias más fuertes",
+    showAll: "Mostrar las 23 competencias",
+    hideAll: "Mostrar menos",
+    restart: "Empezar de nuevo",
+    footerNote: "<strong>CC BY NC ND</strong> Sabine Barth | SkillUp · Creado con la ayuda de Claude AI",
+    compHint: "💡 Las explicaciones detalladas de todas las competencias se encuentran en las <strong>tarjetas de Skills del set GROW with AI</strong>. Son la base para el trabajo continuo en equipo: Distribuye las tarjetas de competencias según los resultados – y aporta activamente tus puntos fuertes a la colaboración.",
+    green: "Especialmente fuerte",
+    yellow: "Conocimientos básicos presentes",
+    red: "Alto potencial de desarrollo",
+    groups: [
+      "Grupo 1 – IA y Tecnología",
+      "Grupo 2 – Pensamiento y Resolución de Problemas",
+      "Grupo 3 – Comunicación y Colaboración",
+      "Grupo 4 – Creatividad e Innovación",
+      "Grupo 5 – Aprendizaje y Desarrollo",
+      "Grupo 6 – Responsabilidad y Ética",
+      "Grupo 7 – Pensamiento Sistémico y Futuro",
+      "Grupo 8 – Motivación y Actitud"
+    ],
+    questions: [
+      "Entiendo cómo funcionan las herramientas de IA en general.",
+      "Puedo verificar si los resultados de la IA son correctos.",
+      "Distingo de forma fiable entre fuentes creíbles y no fiables.",
+      "Entiendo cómo se recopilan y utilizan los datos.",
+      "Reconozco cuando el contenido de los medios ha sido generado por IA.",
+      "Uso activamente herramientas de IA en mi vida cotidiana o trabajo.",
+      "Sé qué es un prompt y cómo mejorarlo.",
+      "Cuestiono la información antes de transmitirla.",
+      "Encuentro soluciones prácticas incluso para problemas complejos.",
+      "Reconozco las conexiones entre diferentes temas.",
+      "Me mantengo tranquilo cuando una situación es poco clara o abierta.",
+      "Analizo los problemas antes de actuar.",
+      "Pienso de antemano en las consecuencias de mis decisiones.",
+      "Manejo bien la información contradictoria.",
+      "Explico temas complejos de forma comprensible.",
+      "Escucho activamente antes de responder.",
+      "Disfruto trabajando con personas que piensan diferente a mí.",
+      "Comparto mi opinión incluso en grupos grandes.",
+      "Valoro las diferentes perspectivas en un equipo.",
+      "Participo activamente en debates y decisiones.",
+      "Trato con respeto a las personas que tienen valores diferentes.",
+      "A menudo tengo buenas ideas.",
+      "Me gusta pensar en las posibilidades futuras.",
+      "Me gusta probar nuevos enfoques, aunque sean poco familiares.",
+      "Combino ideas de diferentes campos para crear algo nuevo.",
+      "Me gusta cuestionar el statu quo.",
+      "Desarrollo ideas aunque al principio parezcan poco realistas.",
+      "Me gusta aprender cosas nuevas, incluso fuera de mi campo.",
+      "Me mantengo motivado aunque las cosas no funcionen de inmediato.",
+      "Reflexiono regularmente sobre lo que puedo mejorar.",
+      "Me adapto rápidamente a situaciones cambiantes.",
+      "Motivo a otros incluso cuando la situación es difícil.",
+      "Veo los errores como oportunidades de aprendizaje.",
+      "Busco activamente retroalimentación.",
+      "Considero el impacto en los demás al tomar decisiones.",
+      "Asumo la responsabilidad de mis errores.",
+      "Considero los aspectos de sostenibilidad en mis acciones.",
+      "Abogo por soluciones justas y equitativas.",
+      "Cuestiono si el uso de la IA es éticamente justificable.",
+      "Actúo según mis valores aunque sea incómodo.",
+      "Reconozco cómo mis acciones forman parte de un sistema mayor.",
+      "Pienso a largo plazo, no solo a corto plazo.",
+      "Me interesan los desarrollos y tendencias sociales.",
+      "Busco activamente soluciones sostenibles.",
+      "Puedo evaluar los riesgos y oportunidades de las nuevas tecnologías.",
+      "Inspiro a otros con nuevas ideas.",
+      "Me mantengo capaz de actuar incluso bajo presión.",
+      "Me comprometo con temas que me importan.",
+      "Actúo de forma proactiva en lugar de esperar instrucciones.",
+      "Contribuyo activamente a dar forma positiva a mi entorno."
+    ]
+  }
+};
+
+// ══════════════════════════════════════════
+// COMPETENCES & MAPPING
+// ══════════════════════════════════════════
+const COMPETENCES = [
+  { id: "ai_literacy",        icon: "🤖", name: { de: "AI Literacy",                    en: "AI Literacy",                    es: "Alfabetización en IA" },         desc: { de: "KI-Tools verstehen und gezielt einsetzen",                     en: "Understanding and using AI tools effectively",                      es: "Comprender y usar herramientas de IA eficazmente" },            qs: [1,2,6,7] },
+  { id: "tech_understanding", icon: "⚙️", name: { de: "Understanding of Technology",     en: "Understanding of Technology",    es: "Comprensión Tecnológica" },       desc: { de: "Technologische Systeme und Daten verstehen",                   en: "Understanding technological systems and data",                      es: "Comprender sistemas tecnológicos y datos" },                     qs: [1,4,6,45] },
+  { id: "data_literacy",      icon: "📊", name: { de: "Data Literacy",                   en: "Data Literacy",                  es: "Competencia en Datos" },          desc: { de: "Daten lesen, verstehen und kritisch einordnen",                en: "Reading, understanding and critically evaluating data",             es: "Leer, entender y evaluar datos críticamente" },                  qs: [4,7,13] },
+  { id: "info_literacy",      icon: "🔍", name: { de: "Information Literacy",             en: "Information Literacy",           es: "Alfabetización Informacional" },  desc: { de: "Informationen finden, bewerten und nutzen",                    en: "Finding, evaluating and using information",                         es: "Encontrar, evaluar y usar información" },                        qs: [3,8,14] },
+  { id: "media_literacy",     icon: "📱", name: { de: "Media Literacy",                  en: "Media Literacy",                 es: "Alfabetización Mediática" },      desc: { de: "Medien kritisch lesen und einordnen",                          en: "Critically reading and evaluating media",                           es: "Leer y evaluar medios críticamente" },                           qs: [3,5,8] },
+  { id: "critical_thinking",  icon: "🧠", name: { de: "Critical Thinking",               en: "Critical Thinking",              es: "Pensamiento Crítico" },           desc: { de: "Informationen hinterfragen und Schlüsse ziehen",               en: "Questioning information and drawing conclusions",                   es: "Cuestionar información y sacar conclusiones" },                  qs: [2,8,12,13,14] },
+  { id: "problem_solving",    icon: "💡", name: { de: "Problem-Solving Skills",           en: "Problem-Solving Skills",         es: "Resolución de Problemas" },       desc: { de: "Lösungen für komplexe Herausforderungen finden",               en: "Finding solutions to complex challenges",                           es: "Encontrar soluciones a retos complejos" },                       qs: [9,12,25] },
+  { id: "systemic",           icon: "🌐", name: { de: "Systemic Competence",              en: "Systemic Competence",            es: "Competencia Sistémica" },         desc: { de: "Zusammenhänge und Systeme erkennen",                           en: "Recognising connections and systems",                               es: "Reconocer conexiones y sistemas" },                              qs: [10,13,41,45] },
+  { id: "ambiguity",          icon: "🌀", name: { de: "Ability to Handle Ambiguity",      en: "Ability to Handle Ambiguity",    es: "Gestión de la Ambigüedad" },      desc: { de: "Mit Unsicherheit und Offenheit gut umgehen",                   en: "Handling uncertainty and openness well",                            es: "Manejar bien la incertidumbre y la apertura" },                  qs: [11,14,31] },
+  { id: "communication",      icon: "🗣️", name: { de: "Communication Skills",             en: "Communication Skills",           es: "Habilidades Comunicativas" },     desc: { de: "Klar und wirkungsvoll kommunizieren",                          en: "Communicating clearly and effectively",                             es: "Comunicar con claridad y eficacia" },                            qs: [15,16,18] },
+  { id: "collaboration",      icon: "🤝", name: { de: "Collaboration Skills",             en: "Collaboration Skills",           es: "Habilidades de Colaboración" },   desc: { de: "Effektiv im Team arbeiten",                                    en: "Working effectively as a team",                                     es: "Trabajar eficazmente en equipo" },                               qs: [16,17,19,20] },
+  { id: "participation",      icon: "✊", name: { de: "Participation Skills",              en: "Participation Skills",           es: "Habilidades de Participación" },  desc: { de: "Aktiv mitwirken und Stimme einbringen",                        en: "Actively participating and contributing a voice",                   es: "Participar activamente y aportar una voz" },                     qs: [18,20,48] },
+  { id: "democratic",         icon: "🏛️", name: { de: "Democratic Literacy",              en: "Democratic Literacy",            es: "Alfabetización Democrática" },    desc: { de: "Demokratische Werte leben und stärken",                        en: "Living and strengthening democratic values",                        es: "Vivir y fortalecer los valores democráticos" },                  qs: [20,21,38] },
+  { id: "diversity",          icon: "🌈", name: { de: "Diversity Competence",              en: "Diversity Competence",           es: "Competencia en Diversidad" },     desc: { de: "Vielfalt wertschätzen und nutzen",                             en: "Appreciating and leveraging diversity",                             es: "Apreciar y aprovechar la diversidad" },                          qs: [17,19,21] },
+  { id: "creativity",         icon: "🎨", name: { de: "Creativity",                       en: "Creativity",                     es: "Creatividad" },                   desc: { de: "Neue Ideen entwickeln und kreativ denken",                     en: "Developing new ideas and thinking creatively",                      es: "Desarrollar nuevas ideas y pensar creativamente" },              qs: [22,24,25,27] },
+  { id: "innovation",         icon: "🚀", name: { de: "Innovation Expertise",              en: "Innovation Expertise",           es: "Experiencia en Innovación" },     desc: { de: "Neues entwickeln und Bestehendes verbessern",                  en: "Developing new things and improving existing ones",                 es: "Desarrollar cosas nuevas y mejorar las existentes" },            qs: [24,25,26,43,45] },
+  { id: "visionary",          icon: "🔭", name: { de: "Visionary Skills",                 en: "Visionary Skills",               es: "Habilidades Visionarias" },       desc: { de: "Zukunft denken und gestalten",                                 en: "Thinking and shaping the future",                                   es: "Pensar y dar forma al futuro" },                                 qs: [23,26,42,43] },
+  { id: "learning",           icon: "📚", name: { de: "Learning Competence",               en: "Learning Competence",            es: "Competencia de Aprendizaje" },    desc: { de: "Kontinuierlich lernen und sich entwickeln",                    en: "Continuously learning and developing",                              es: "Aprender y desarrollarse continuamente" },                       qs: [28,30,33,34] },
+  { id: "resilience",         icon: "💪", name: { de: "Resilience",                       en: "Resilience",                     es: "Resiliencia" },                   desc: { de: "Widerstandsfähig bleiben und sich anpassen",                   en: "Staying resilient and adapting",                                    es: "Mantenerse resiliente y adaptarse" },                            qs: [29,31,33,47] },
+  { id: "motivation",         icon: "⚡", name: { de: "Motivational Skills",               en: "Motivational Skills",            es: "Habilidades de Motivación" },     desc: { de: "Sich selbst und andere begeistern und antreiben",              en: "Inspiring and driving yourself and others",                         es: "Inspirar y motivar a uno mismo y a los demás" },                qs: [29,32,46] },
+  { id: "ethical",            icon: "⚖️", name: { de: "Ethical Competence",                en: "Ethical Competence",             es: "Competencia Ética" },             desc: { de: "Ethisch denken und handeln",                                   en: "Thinking and acting ethically",                                     es: "Pensar y actuar éticamente" },                                   qs: [35,38,39,40] },
+  { id: "responsibility",     icon: "🎯", name: { de: "Taking Responsibility",             en: "Taking Responsibility",          es: "Asumir Responsabilidad" },        desc: { de: "Verantwortung übernehmen und proaktiv handeln",                en: "Taking responsibility and acting proactively",                      es: "Asumir responsabilidad y actuar de forma proactiva" },           qs: [36,40,49] },
+  { id: "sustainability",     icon: "🌱", name: { de: "Sustainability Expertise",          en: "Sustainability Expertise",       es: "Experiencia en Sostenibilidad" }, desc: { de: "Nachhaltig denken und handeln",                                en: "Thinking and acting sustainably",                                   es: "Pensar y actuar de forma sostenible" },                          qs: [37,44,41,42] },
+];
+
+const GROUPS = [
+  { qs: [1,2,3,4,5,6,7] },
+  { qs: [8,9,10,11,12,13,14] },
+  { qs: [15,16,17,18,19,20,21] },
+  { qs: [22,23,24,25,26,27] },
+  { qs: [28,29,30,31,32,33,34] },
+  { qs: [35,36,37,38,39,40] },
+  { qs: [41,42,43,44,45] },
+  { qs: [46,47,48,49,50] }
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let currentLang = 'de';
+let answers = {};
+let allResultsVisible = false;
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+function init() {
+  renderQuestions();
+  applyTranslations();
+  updateProgress();
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent === lang.toUpperCase());
+  });
+  applyTranslations();
+  renderQuestions();
+  updateProgress();
+}
+
+function applyTranslations() {
+  const t = T[currentLang];
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (t[key] !== undefined) {
+      if (key === 'footerNote' || key === 'compHint') el.innerHTML = t[key];
+      else el.textContent = t[key];
+    }
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  const t = T[currentLang];
+  let html = '';
+
+  GROUPS.forEach((group, gi) => {
+    html += `<div class="q-group">
+      <div class="q-group-title">${t.groups[gi]}</div>`;
+    group.qs.forEach(qNum => {
+      const qIdx = qNum - 1;
+      const qText = t.questions[qIdx];
+      const answered = answers[qNum] !== undefined;
+      html += `<div class="q-card ${answered ? 'answered' : ''}" id="qcard-${qNum}">
+        <div class="q-text"><span class="q-num">${qNum}.</span>${qText}</div>
+        <div class="q-scale">`;
+      for (let v = 1; v <= 5; v++) {
+        const checked = answers[qNum] === v ? 'checked' : '';
+        const labels = [t.s1, t.s2, t.s3, t.s4, t.s5];
+        html += `<label>
+          <input type="radio" name="q${qNum}" value="${v}" ${checked} onchange="setAnswer(${qNum}, ${v})">
+          <div class="radio-btn">${v}</div>
+          <span class="radio-label">${labels[v-1]}</span>
+        </label>`;
+      }
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function setAnswer(qNum, value) {
+  answers[qNum] = value;
+  const card = document.getElementById(`qcard-${qNum}`);
+  if (card) card.classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = 50;
+  const done = Object.keys(answers).length;
+  const pct = (done / total) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = done + ' / ' + total;
+  document.getElementById('submit-btn').disabled = done < total;
+}
+
+// ══════════════════════════════════════════
+// SCORING
+// ══════════════════════════════════════════
+function submitQuiz() {
+  const total = 50;
+  const done = Object.keys(answers).length;
+  const errEl = document.getElementById('error-msg');
+
+  if (done < total) {
+    errEl.style.display = 'block';
+    const firstUnanswered = [...Array(50).keys()].map(i => i+1).find(n => answers[n] === undefined);
+    if (firstUnanswered) {
+      document.getElementById(`qcard-${firstUnanswered}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return;
+  }
+  errEl.style.display = 'none';
+
+  // Calculate scores
+  const scores = COMPETENCES.map(comp => {
+    const vals = comp.qs.map(q => answers[q] || 0);
+    const avg = vals.reduce((a,b) => a+b, 0) / vals.length;
+    return { ...comp, score: avg };
+  });
+
+  scores.sort((a, b) => b.score - a.score);
+
+  // Show results
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+
+  applyTranslations();
+  renderResults(scores);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getClass(score) {
+  if (score >= 4.0) return 'green';
+  if (score >= 2.5) return 'yellow';
+  return 'red';
+}
+
+function getStatusText(score) {
+  const t = T[currentLang];
+  if (score >= 4.0) return t.green;
+  if (score >= 2.5) return t.yellow;
+  return t.red;
+}
+
+function renderResults(scores) {
+  const t = T[currentLang];
+  const top3 = scores.slice(0, 3);
+  const rest = scores.slice(3);
+
+  document.getElementById('top3-container').innerHTML = top3.map(c => compCardHTML(c)).join('');
+
+  document.getElementById('all-results').innerHTML =
+    `<div style="margin-top:8px">${rest.map(c => compCardHTML(c)).join('')}</div>`;
+}
+
+function compCardHTML(c) {
+  const t = T[currentLang];
+  const cls = getClass(c.score);
+  const status = getStatusText(c.score);
+  const pct = (c.score / 5) * 100;
+  const scoreDisplay = c.score.toFixed(1);
+  return `<div class="comp-card ${cls}">
+    <div class="comp-badge">${c.icon}</div>
+    <div class="comp-info">
+      <div class="comp-name">${c.name[currentLang]}</div>
+      <div class="comp-desc">${c.desc[currentLang]}</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:${pct}%"></div></div>
+    </div>
+    <div class="comp-score-wrap">
+      <div class="comp-score">${scoreDisplay}</div>
+      <div class="comp-status">${status}</div>
+    </div>
+  </div>`;
+}
+
+function toggleAllResults() {
+  allResultsVisible = !allResultsVisible;
+  const el = document.getElementById('all-results');
+  const btn = document.getElementById('toggle-btn');
+  const t = T[currentLang];
+  el.style.display = allResultsVisible ? 'block' : 'none';
+  btn.textContent = allResultsVisible ? t.hideAll : t.showAll;
+}
+
+function restart() {
+  answers = {};
+  allResultsVisible = false;
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('progress-wrap').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('all-results').style.display = 'none';
+  renderQuestions();
+  updateProgress();
+  applyTranslations();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+// START
+// ══════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
